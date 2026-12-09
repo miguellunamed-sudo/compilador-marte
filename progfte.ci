@@ -1,0 +1,352 @@
+==========================================================
+            CODIGO DE TRES DIRECCIONES (TAC)
+==========================================================
+  titulo = "=== CALCULADORA MARTE 8086 ==="
+  param titulo
+  call imprimir, 1
+  continuar = true
+  resFlotante = 0
+  L1:
+  t1 = continuar == true
+  if t1 goto L2
+  goto L3
+  L2:
+  param "----------------------------"
+  call imprimir, 1
+  param "1. Suma"
+  call imprimir, 1
+  param "2. Resta"
+  call imprimir, 1
+  param "3. Multiplicacion"
+  call imprimir, 1
+  param "4. Division (con validacion)"
+  call imprimir, 1
+  param "5. Potencia (ciclo para)"
+  call imprimir, 1
+  param "6. Invertir signo (unario -)"
+  call imprimir, 1
+  param "0. Salir"
+  call imprimir, 1
+  param "Elija una opcion:"
+  call imprimir, 1
+  call leer, 0, opcion
+  t2 = opcion == 0
+  if t2 goto L4
+  goto L5
+  L4:
+  continuar = false
+  param "Saliendo de la calculadora..."
+  call imprimir, 1
+  goto L6
+  L5:
+  t3 = opcion < 0
+  t4 = opcion > 6
+  t5 = t3 || t4
+  if t5 goto L7
+  goto L8
+  L7:
+  param "Error: Opcion fuera de rango."
+  call imprimir, 1
+  goto L9
+  L8:
+  param "Ingrese el primer numero:"
+  call imprimir, 1
+  call leer, 0, num1
+  t6 = opcion == 6
+  if t6 goto L10
+  goto L11
+  L10:
+  t7 = -num1
+  negativo = t7
+  param "El numero con signo invertido es:"
+  call imprimir, 1
+  param negativo
+  call imprimir, 1
+  goto L12
+  L11:
+  param "Ingrese el segundo numero:"
+  call imprimir, 1
+  call leer, 0, num2
+  t8 = opcion == 1
+  if t8 goto L13
+  goto L14
+  L13:
+  t9 = num1 + num2
+  resEntero = t9
+  t10 = resEntero + 0
+  resFlotante = t10
+  param "Resultado de la suma:"
+  call imprimir, 1
+  param resEntero
+  call imprimir, 1
+  goto L15
+  L14:
+  t11 = opcion == 2
+  if t11 goto L16
+  goto L17
+  L16:
+  t12 = num1 - num2
+  resEntero = t12
+  param "Resultado de la resta:"
+  call imprimir, 1
+  param resEntero
+  call imprimir, 1
+  goto L18
+  L17:
+  t13 = opcion == 3
+  if t13 goto L19
+  goto L20
+  L19:
+  t14 = num1 * num2
+  resEntero = t14
+  param "Resultado de la multiplicacion:"
+  call imprimir, 1
+  param resEntero
+  call imprimir, 1
+  goto L21
+  L20:
+  t15 = opcion == 4
+  if t15 goto L22
+  goto L23
+  L22:
+  t16 = num2 != 0
+  divisorValido = t16
+  t17 = num2 == 0
+  t18 = !t17
+  t19 = divisorValido && t18
+  if t19 goto L25
+  goto L26
+  L25:
+  t20 = num1 / num2
+  resEntero = t20
+  param "Cociente de la division:"
+  call imprimir, 1
+  param resEntero
+  call imprimir, 1
+  goto L27
+  L26:
+  param "Error matematico: Division entre cero no permitida."
+  call imprimir, 1
+  L27:
+  goto L24
+  L23:
+  t21 = opcion == 5
+  if t21 goto L28
+  goto L29
+  L28:
+  t22 = num2 < 0
+  if t22 goto L31
+  goto L32
+  L31:
+  param "Error: El exponente debe ser positivo."
+  call imprimir, 1
+  goto L33
+  L32:
+  resEntero = 1
+  i = 0
+  L34:
+  t23 = i < num2
+  if t23 goto L35
+  goto L36
+  L35:
+  t24 = resEntero * num1
+  resEntero = t24
+  t25 = i + 1
+  i = t25
+  goto L34
+  L36:
+  param "Resultado de la potencia:"
+  call imprimir, 1
+  param resEntero
+  call imprimir, 1
+  L33:
+  L29:
+  L24:
+  L21:
+  L18:
+  L15:
+  L12:
+  L9:
+  L6:
+  goto L1
+  L3:
+  param "Ejecucion finalizada correctamente."
+  call imprimir, 1
+
+==========================================================
+                      CUADRUPLOS
+==========================================================
+  OP       | ARG1         | ARG2         | RESULTADO
+  ----------------------------------------------------
+  =        | "=== CALCULADORA MARTE 8086 ===" | -            | titulo      
+  param    | titulo       | -            | -           
+  call     | imprimir     | 1            | -           
+  =        | true         | -            | continuar   
+  =        | 0            | -            | resFlotante 
+  label    | -            | -            | L1          
+  ==       | continuar    | true         | t1          
+  if       | t1           | -            | L2          
+  goto     | -            | -            | L3          
+  label    | -            | -            | L2          
+  param    | "----------------------------" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "1. Suma"    | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "2. Resta"   | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "3. Multiplicacion" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "4. Division (con validacion)" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "5. Potencia (ciclo para)" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "6. Invertir signo (unario -)" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "0. Salir"   | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | "Elija una opcion:" | -            | -           
+  call     | imprimir     | 1            | -           
+  call     | leer         | 0            | opcion      
+  ==       | opcion       | 0            | t2          
+  if       | t2           | -            | L4          
+  goto     | -            | -            | L5          
+  label    | -            | -            | L4          
+  =        | false        | -            | continuar   
+  param    | "Saliendo de la calculadora..." | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L6          
+  label    | -            | -            | L5          
+  <        | opcion       | 0            | t3          
+  >        | opcion       | 6            | t4          
+  ||       | t3           | t4           | t5          
+  if       | t5           | -            | L7          
+  goto     | -            | -            | L8          
+  label    | -            | -            | L7          
+  param    | "Error: Opcion fuera de rango." | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L9          
+  label    | -            | -            | L8          
+  param    | "Ingrese el primer numero:" | -            | -           
+  call     | imprimir     | 1            | -           
+  call     | leer         | 0            | num1        
+  ==       | opcion       | 6            | t6          
+  if       | t6           | -            | L10         
+  goto     | -            | -            | L11         
+  label    | -            | -            | L10         
+  -        | num1         | -            | t7          
+  =        | t7           | -            | negativo    
+  param    | "El numero con signo invertido es:" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | negativo     | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L12         
+  label    | -            | -            | L11         
+  param    | "Ingrese el segundo numero:" | -            | -           
+  call     | imprimir     | 1            | -           
+  call     | leer         | 0            | num2        
+  ==       | opcion       | 1            | t8          
+  if       | t8           | -            | L13         
+  goto     | -            | -            | L14         
+  label    | -            | -            | L13         
+  +        | num1         | num2         | t9          
+  =        | t9           | -            | resEntero   
+  +        | resEntero    | 0            | t10         
+  =        | t10          | -            | resFlotante 
+  param    | "Resultado de la suma:" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | resEntero    | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L15         
+  label    | -            | -            | L14         
+  ==       | opcion       | 2            | t11         
+  if       | t11          | -            | L16         
+  goto     | -            | -            | L17         
+  label    | -            | -            | L16         
+  -        | num1         | num2         | t12         
+  =        | t12          | -            | resEntero   
+  param    | "Resultado de la resta:" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | resEntero    | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L18         
+  label    | -            | -            | L17         
+  ==       | opcion       | 3            | t13         
+  if       | t13          | -            | L19         
+  goto     | -            | -            | L20         
+  label    | -            | -            | L19         
+  *        | num1         | num2         | t14         
+  =        | t14          | -            | resEntero   
+  param    | "Resultado de la multiplicacion:" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | resEntero    | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L21         
+  label    | -            | -            | L20         
+  ==       | opcion       | 4            | t15         
+  if       | t15          | -            | L22         
+  goto     | -            | -            | L23         
+  label    | -            | -            | L22         
+  !=       | num2         | 0            | t16         
+  =        | t16          | -            | divisorValido
+  ==       | num2         | 0            | t17         
+  !        | t17          | -            | t18         
+  &&       | divisorValido | t18          | t19         
+  if       | t19          | -            | L25         
+  goto     | -            | -            | L26         
+  label    | -            | -            | L25         
+  /        | num1         | num2         | t20         
+  =        | t20          | -            | resEntero   
+  param    | "Cociente de la division:" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | resEntero    | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L27         
+  label    | -            | -            | L26         
+  param    | "Error matematico: Division entre cero no permitida." | -            | -           
+  call     | imprimir     | 1            | -           
+  label    | -            | -            | L27         
+  goto     | -            | -            | L24         
+  label    | -            | -            | L23         
+  ==       | opcion       | 5            | t21         
+  if       | t21          | -            | L28         
+  goto     | -            | -            | L29         
+  label    | -            | -            | L28         
+  <        | num2         | 0            | t22         
+  if       | t22          | -            | L31         
+  goto     | -            | -            | L32         
+  label    | -            | -            | L31         
+  param    | "Error: El exponente debe ser positivo." | -            | -           
+  call     | imprimir     | 1            | -           
+  goto     | -            | -            | L33         
+  label    | -            | -            | L32         
+  =        | 1            | -            | resEntero   
+  =        | 0            | -            | i           
+  label    | -            | -            | L34         
+  <        | i            | num2         | t23         
+  if       | t23          | -            | L35         
+  goto     | -            | -            | L36         
+  label    | -            | -            | L35         
+  *        | resEntero    | num1         | t24         
+  =        | t24          | -            | resEntero   
+  +        | i            | 1            | t25         
+  =        | t25          | -            | i           
+  goto     | -            | -            | L34         
+  label    | -            | -            | L36         
+  param    | "Resultado de la potencia:" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | resEntero    | -            | -           
+  call     | imprimir     | 1            | -           
+  label    | -            | -            | L33         
+  label    | -            | -            | L29         
+  label    | -            | -            | L24         
+  label    | -            | -            | L21         
+  label    | -            | -            | L18         
+  label    | -            | -            | L15         
+  label    | -            | -            | L12         
+  label    | -            | -            | L9          
+  label    | -            | -            | L6          
+  goto     | -            | -            | L1          
+  label    | -            | -            | L3          
+  param    | "Ejecucion finalizada correctamente." | -            | -           
+  call     | imprimir     | 1            | -           
+==========================================================

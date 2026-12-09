@@ -1,0 +1,259 @@
+========================================================================================
+                    CÓDIGO OBJETO (AHO) Y TABLA DE COSTOS
+========================================================================================
+  INSTRUCCION        | DESARROLLO         | COSTO | DESCRIPCION
+  ------------------------------------------------------------------------------------
+  LD R0, #"=== CALCULADORA MARTE 8086 ===" | R0 = "=== CALCULADORA MARTE 8086 ===" | 2     | Carga el literal "=== CALCULADORA MARTE 8086 ===" en R0.
+  ST titulo, R0      | titulo = R0        | 2     | Almacena el contenido de R0 en memoria (titulo).
+  PARAM "=== CALCULADORA MARTE 8086 ===" | Arg = "=== CALCULADORA MARTE 8086 ===" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("=== CALCULADORA MARTE 8086 ===") | 2     | Invoca rutina de salida en pantalla.
+  LD R0, #true       | R0 = true          | 2     | Carga el literal true en R0.
+  ST continuar, R0   | continuar = R0     | 2     | Almacena el contenido de R0 en memoria (continuar).
+  LD R0, #0          | R0 = 0             | 2     | Carga el literal 0 en R0.
+  ST resFlotante, R0 | resFlotante = R0   | 2     | Almacena el contenido de R0 en memoria (resFlotante).
+  L1:                | Etiqueta L1        | 0     | Etiqueta de destino para saltos.
+  LD R0, continuar   | R0 = continuar     | 2     | Asigna el valor de memoria (continuar) a R0.
+  LD R1, #true       | R1 = true          | 2     | Carga el literal true en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t1, R0          | t1 = cond          | 2     | Guarda el resultado booleano en t1.
+  LD R0, t1          | R0 = t1            | 2     | Asigna el valor de memoria (t1) a R0.
+  BNEZ R0, L2        | Si R0 != 0 -> L2   | 1     | Salto condicional si la expresion es verdadera.
+  BR L3              | Salto a L3         | 1     | Salto incondicional a la etiqueta L3.
+  L2:                | Etiqueta L2        | 0     | Etiqueta de destino para saltos.
+  PARAM "----------------------------" | Arg = "----------------------------" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("----------------------------") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "1. Suma"    | Arg = "1. Suma"    | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("1. Suma") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "2. Resta"   | Arg = "2. Resta"   | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("2. Resta") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "3. Multiplicacion" | Arg = "3. Multiplicacion" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("3. Multiplicacion") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "4. Division (con validacion)" | Arg = "4. Division (con validacion)" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("4. Division (con validacion)") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "5. Potencia (ciclo para)" | Arg = "5. Potencia (ciclo para)" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("5. Potencia (ciclo para)") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "6. Invertir signo (unario -)" | Arg = "6. Invertir signo (unario -)" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("6. Invertir signo (unario -)") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "0. Salir"   | Arg = "0. Salir"   | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("0. Salir") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "Elija una opcion:" | Arg = "Elija una opcion:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Elija una opcion:") | 2     | Invoca rutina de salida en pantalla.
+  CALL leer, opcion  | opcion = entrada   | 2     | Invoca rutina de lectura por teclado.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #0          | R1 = 0             | 2     | Carga el literal 0 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t2, R0          | t2 = cond          | 2     | Guarda el resultado booleano en t2.
+  LD R0, t2          | R0 = t2            | 2     | Asigna el valor de memoria (t2) a R0.
+  BNEZ R0, L4        | Si R0 != 0 -> L4   | 1     | Salto condicional si la expresion es verdadera.
+  BR L5              | Salto a L5         | 1     | Salto incondicional a la etiqueta L5.
+  L4:                | Etiqueta L4        | 0     | Etiqueta de destino para saltos.
+  LD R0, #false      | R0 = false         | 2     | Carga el literal false en R0.
+  ST continuar, R0   | continuar = R0     | 2     | Almacena el contenido de R0 en memoria (continuar).
+  PARAM "Saliendo de la calculadora..." | Arg = "Saliendo de la calculadora..." | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Saliendo de la calculadora...") | 2     | Invoca rutina de salida en pantalla.
+  BR L6              | Salto a L6         | 1     | Salto incondicional a la etiqueta L6.
+  L5:                | Etiqueta L5        | 0     | Etiqueta de destino para saltos.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #0          | R1 = 0             | 2     | Carga el literal 0 en R1.
+  CMP R0, R1         | R0 < R1            | 1     | Compara los registros R0 y R1.
+  ST t3, R0          | t3 = cond          | 2     | Guarda el resultado booleano en t3.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #6          | R1 = 6             | 2     | Carga el literal 6 en R1.
+  CMP R0, R1         | R0 > R1            | 1     | Compara los registros R0 y R1.
+  ST t4, R0          | t4 = cond          | 2     | Guarda el resultado booleano en t4.
+  LD R0, t3          | R0 = t3            | 2     | Asigna el valor de memoria (t3) a R0.
+  LD R1, t4          | R1 = t4            | 2     | Asigna el valor de memoria (t4) a R1.
+  OR R0, R0, R1      | R0 = R0 || R1      | 1     | Operacion logica entre registros.
+  ST t5, R0          | t5 = R0            | 2     | Almacena resultado logico en t5.
+  LD R0, t5          | R0 = t5            | 2     | Asigna el valor de memoria (t5) a R0.
+  BNEZ R0, L7        | Si R0 != 0 -> L7   | 1     | Salto condicional si la expresion es verdadera.
+  BR L8              | Salto a L8         | 1     | Salto incondicional a la etiqueta L8.
+  L7:                | Etiqueta L7        | 0     | Etiqueta de destino para saltos.
+  PARAM "Error: Opcion fuera de rango." | Arg = "Error: Opcion fuera de rango." | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Error: Opcion fuera de rango.") | 2     | Invoca rutina de salida en pantalla.
+  BR L9              | Salto a L9         | 1     | Salto incondicional a la etiqueta L9.
+  L8:                | Etiqueta L8        | 0     | Etiqueta de destino para saltos.
+  PARAM "Ingrese el primer numero:" | Arg = "Ingrese el primer numero:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Ingrese el primer numero:") | 2     | Invoca rutina de salida en pantalla.
+  CALL leer, num1    | num1 = entrada     | 2     | Invoca rutina de lectura por teclado.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #6          | R1 = 6             | 2     | Carga el literal 6 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t6, R0          | t6 = cond          | 2     | Guarda el resultado booleano en t6.
+  LD R0, t6          | R0 = t6            | 2     | Asigna el valor de memoria (t6) a R0.
+  BNEZ R0, L10       | Si R0 != 0 -> L10  | 1     | Salto condicional si la expresion es verdadera.
+  BR L11             | Salto a L11        | 1     | Salto incondicional a la etiqueta L11.
+  L10:               | Etiqueta L10       | 0     | Etiqueta de destino para saltos.
+  LD R0, num1        | R0 = num1          | 2     | Asigna el valor de memoria (num1) a R0.
+  NEG R0             | R0 = -R0           | 1     | Niega el signo del valor en R0.
+  ST negativo, R0    | negativo = R0      | 2     | Almacena resultado en negativo.
+  PARAM "El numero con signo invertido es:" | Arg = "El numero con signo invertido es:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("El numero con signo invertido es:") | 2     | Invoca rutina de salida en pantalla.
+  PARAM negativo     | Arg = negativo     | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir(negativo) | 2     | Invoca rutina de salida en pantalla.
+  BR L12             | Salto a L12        | 1     | Salto incondicional a la etiqueta L12.
+  L11:               | Etiqueta L11       | 0     | Etiqueta de destino para saltos.
+  PARAM "Ingrese el segundo numero:" | Arg = "Ingrese el segundo numero:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Ingrese el segundo numero:") | 2     | Invoca rutina de salida en pantalla.
+  CALL leer, num2    | num2 = entrada     | 2     | Invoca rutina de lectura por teclado.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #1          | R1 = 1             | 2     | Carga el literal 1 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t8, R0          | t8 = cond          | 2     | Guarda el resultado booleano en t8.
+  LD R0, t8          | R0 = t8            | 2     | Asigna el valor de memoria (t8) a R0.
+  BNEZ R0, L13       | Si R0 != 0 -> L13  | 1     | Salto condicional si la expresion es verdadera.
+  BR L14             | Salto a L14        | 1     | Salto incondicional a la etiqueta L14.
+  L13:               | Etiqueta L13       | 0     | Etiqueta de destino para saltos.
+  LD R0, num1        | R0 = num1          | 2     | Asigna el valor de memoria (num1) a R0.
+  LD R1, num2        | R1 = num2          | 2     | Asigna el valor de memoria (num2) a R1.
+  ADD R0, R0, R1     | R0 = R0 + R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST resEntero, R0   | resEntero = R0     | 2     | Almacena el resultado en memoria (resEntero).
+  LD R0, resEntero   | R0 = resEntero     | 2     | Asigna el valor de memoria (resEntero) a R0.
+  ST resFlotante, R0 | resFlotante = R0   | 2     | Almacena el contenido de R0 en memoria (resFlotante).
+  PARAM "Resultado de la suma:" | Arg = "Resultado de la suma:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Resultado de la suma:") | 2     | Invoca rutina de salida en pantalla.
+  PARAM resEntero    | Arg = resEntero    | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir(resEntero) | 2     | Invoca rutina de salida en pantalla.
+  BR L15             | Salto a L15        | 1     | Salto incondicional a la etiqueta L15.
+  L14:               | Etiqueta L14       | 0     | Etiqueta de destino para saltos.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #2          | R1 = 2             | 2     | Carga el literal 2 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t11, R0         | t11 = cond         | 2     | Guarda el resultado booleano en t11.
+  LD R0, t11         | R0 = t11           | 2     | Asigna el valor de memoria (t11) a R0.
+  BNEZ R0, L16       | Si R0 != 0 -> L16  | 1     | Salto condicional si la expresion es verdadera.
+  BR L17             | Salto a L17        | 1     | Salto incondicional a la etiqueta L17.
+  L16:               | Etiqueta L16       | 0     | Etiqueta de destino para saltos.
+  LD R0, num1        | R0 = num1          | 2     | Asigna el valor de memoria (num1) a R0.
+  LD R1, num2        | R1 = num2          | 2     | Asigna el valor de memoria (num2) a R1.
+  SUB R0, R0, R1     | R0 = R0 - R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST resEntero, R0   | resEntero = R0     | 2     | Almacena el resultado en memoria (resEntero).
+  PARAM "Resultado de la resta:" | Arg = "Resultado de la resta:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Resultado de la resta:") | 2     | Invoca rutina de salida en pantalla.
+  PARAM resEntero    | Arg = resEntero    | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir(resEntero) | 2     | Invoca rutina de salida en pantalla.
+  BR L18             | Salto a L18        | 1     | Salto incondicional a la etiqueta L18.
+  L17:               | Etiqueta L17       | 0     | Etiqueta de destino para saltos.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #3          | R1 = 3             | 2     | Carga el literal 3 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t13, R0         | t13 = cond         | 2     | Guarda el resultado booleano en t13.
+  LD R0, t13         | R0 = t13           | 2     | Asigna el valor de memoria (t13) a R0.
+  BNEZ R0, L19       | Si R0 != 0 -> L19  | 1     | Salto condicional si la expresion es verdadera.
+  BR L20             | Salto a L20        | 1     | Salto incondicional a la etiqueta L20.
+  L19:               | Etiqueta L19       | 0     | Etiqueta de destino para saltos.
+  LD R0, num1        | R0 = num1          | 2     | Asigna el valor de memoria (num1) a R0.
+  LD R1, num2        | R1 = num2          | 2     | Asigna el valor de memoria (num2) a R1.
+  MUL R0, R0, R1     | R0 = R0 * R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST resEntero, R0   | resEntero = R0     | 2     | Almacena el resultado en memoria (resEntero).
+  PARAM "Resultado de la multiplicacion:" | Arg = "Resultado de la multiplicacion:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Resultado de la multiplicacion:") | 2     | Invoca rutina de salida en pantalla.
+  PARAM resEntero    | Arg = resEntero    | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir(resEntero) | 2     | Invoca rutina de salida en pantalla.
+  BR L21             | Salto a L21        | 1     | Salto incondicional a la etiqueta L21.
+  L20:               | Etiqueta L20       | 0     | Etiqueta de destino para saltos.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #4          | R1 = 4             | 2     | Carga el literal 4 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t15, R0         | t15 = cond         | 2     | Guarda el resultado booleano en t15.
+  LD R0, t15         | R0 = t15           | 2     | Asigna el valor de memoria (t15) a R0.
+  BNEZ R0, L22       | Si R0 != 0 -> L22  | 1     | Salto condicional si la expresion es verdadera.
+  BR L23             | Salto a L23        | 1     | Salto incondicional a la etiqueta L23.
+  L22:               | Etiqueta L22       | 0     | Etiqueta de destino para saltos.
+  LD R0, num2        | R0 = num2          | 2     | Asigna el valor de memoria (num2) a R0.
+  LD R1, #0          | R1 = 0             | 2     | Carga el literal 0 en R1.
+  CMP R0, R1         | R0 != R1           | 1     | Compara los registros R0 y R1.
+  ST divisorValido, R0 | divisorValido = cond | 2     | Guarda el resultado booleano en divisorValido.
+  LD R0, num2        | R0 = num2          | 2     | Asigna el valor de memoria (num2) a R0.
+  LD R1, #0          | R1 = 0             | 2     | Carga el literal 0 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t17, R0         | t17 = cond         | 2     | Guarda el resultado booleano en t17.
+  LD R0, t17         | R0 = t17           | 2     | Asigna el valor de memoria (t17) a R0.
+  NOT R0             | R0 = !R0           | 1     | Niega el valor logico en R0.
+  ST t18, R0         | t18 = R0           | 2     | Almacena el resultado en t18.
+  LD R0, divisorValido | R0 = divisorValido | 2     | Asigna el valor de memoria (divisorValido) a R0.
+  LD R1, t18         | R1 = t18           | 2     | Asigna el valor de memoria (t18) a R1.
+  AND R0, R0, R1     | R0 = R0 && R1      | 1     | Operacion logica entre registros.
+  ST t19, R0         | t19 = R0           | 2     | Almacena resultado logico en t19.
+  LD R0, t19         | R0 = t19           | 2     | Asigna el valor de memoria (t19) a R0.
+  BNEZ R0, L25       | Si R0 != 0 -> L25  | 1     | Salto condicional si la expresion es verdadera.
+  BR L26             | Salto a L26        | 1     | Salto incondicional a la etiqueta L26.
+  L25:               | Etiqueta L25       | 0     | Etiqueta de destino para saltos.
+  LD R0, num1        | R0 = num1          | 2     | Asigna el valor de memoria (num1) a R0.
+  LD R1, num2        | R1 = num2          | 2     | Asigna el valor de memoria (num2) a R1.
+  DIV R0, R0, R1     | R0 = R0 / R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST resEntero, R0   | resEntero = R0     | 2     | Almacena el resultado en memoria (resEntero).
+  PARAM "Cociente de la division:" | Arg = "Cociente de la division:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Cociente de la division:") | 2     | Invoca rutina de salida en pantalla.
+  PARAM resEntero    | Arg = resEntero    | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir(resEntero) | 2     | Invoca rutina de salida en pantalla.
+  BR L27             | Salto a L27        | 1     | Salto incondicional a la etiqueta L27.
+  L26:               | Etiqueta L26       | 0     | Etiqueta de destino para saltos.
+  PARAM "Error matematico: Division entre cero no permitida." | Arg = "Error matematico: Division entre cero no permitida." | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Error matematico: Division entre cero no permitida.") | 2     | Invoca rutina de salida en pantalla.
+  L27:               | Etiqueta L27       | 0     | Etiqueta de destino para saltos.
+  BR L24             | Salto a L24        | 1     | Salto incondicional a la etiqueta L24.
+  L23:               | Etiqueta L23       | 0     | Etiqueta de destino para saltos.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #5          | R1 = 5             | 2     | Carga el literal 5 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t21, R0         | t21 = cond         | 2     | Guarda el resultado booleano en t21.
+  LD R0, t21         | R0 = t21           | 2     | Asigna el valor de memoria (t21) a R0.
+  BNEZ R0, L28       | Si R0 != 0 -> L28  | 1     | Salto condicional si la expresion es verdadera.
+  BR L29             | Salto a L29        | 1     | Salto incondicional a la etiqueta L29.
+  L28:               | Etiqueta L28       | 0     | Etiqueta de destino para saltos.
+  LD R0, num2        | R0 = num2          | 2     | Asigna el valor de memoria (num2) a R0.
+  LD R1, #0          | R1 = 0             | 2     | Carga el literal 0 en R1.
+  CMP R0, R1         | R0 < R1            | 1     | Compara los registros R0 y R1.
+  ST t22, R0         | t22 = cond         | 2     | Guarda el resultado booleano en t22.
+  LD R0, t22         | R0 = t22           | 2     | Asigna el valor de memoria (t22) a R0.
+  BNEZ R0, L31       | Si R0 != 0 -> L31  | 1     | Salto condicional si la expresion es verdadera.
+  BR L32             | Salto a L32        | 1     | Salto incondicional a la etiqueta L32.
+  L31:               | Etiqueta L31       | 0     | Etiqueta de destino para saltos.
+  PARAM "Error: El exponente debe ser positivo." | Arg = "Error: El exponente debe ser positivo." | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Error: El exponente debe ser positivo.") | 2     | Invoca rutina de salida en pantalla.
+  BR L33             | Salto a L33        | 1     | Salto incondicional a la etiqueta L33.
+  L32:               | Etiqueta L32       | 0     | Etiqueta de destino para saltos.
+  LD R0, #1          | R0 = 1             | 2     | Carga el literal 1 en R0.
+  ST resEntero, R0   | resEntero = R0     | 2     | Almacena el contenido de R0 en memoria (resEntero).
+  LD R0, #0          | R0 = 0             | 2     | Carga el literal 0 en R0.
+  ST i, R0           | i = R0             | 2     | Almacena el contenido de R0 en memoria (i).
+  L34:               | Etiqueta L34       | 0     | Etiqueta de destino para saltos.
+  LD R0, i           | R0 = i             | 2     | Asigna el valor de memoria (i) a R0.
+  LD R1, num2        | R1 = num2          | 2     | Asigna el valor de memoria (num2) a R1.
+  CMP R0, R1         | R0 < R1            | 1     | Compara los registros R0 y R1.
+  ST t23, R0         | t23 = cond         | 2     | Guarda el resultado booleano en t23.
+  LD R0, t23         | R0 = t23           | 2     | Asigna el valor de memoria (t23) a R0.
+  BNEZ R0, L35       | Si R0 != 0 -> L35  | 1     | Salto condicional si la expresion es verdadera.
+  BR L36             | Salto a L36        | 1     | Salto incondicional a la etiqueta L36.
+  L35:               | Etiqueta L35       | 0     | Etiqueta de destino para saltos.
+  LD R0, resEntero   | R0 = resEntero     | 2     | Asigna el valor de memoria (resEntero) a R0.
+  LD R1, num1        | R1 = num1          | 2     | Asigna el valor de memoria (num1) a R1.
+  MUL R0, R0, R1     | R0 = R0 * R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST resEntero, R0   | resEntero = R0     | 2     | Almacena el resultado en memoria (resEntero).
+  LD R0, i           | R0 = i             | 2     | Asigna el valor de memoria (i) a R0.
+  LD R1, #1          | R1 = 1             | 2     | Carga el literal 1 en R1.
+  ADD R0, R0, R1     | R0 = R0 + R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST i, R0           | i = R0             | 2     | Almacena el resultado en memoria (i).
+  BR L34             | Salto a L34        | 1     | Salto incondicional a la etiqueta L34.
+  L36:               | Etiqueta L36       | 0     | Etiqueta de destino para saltos.
+  PARAM "Resultado de la potencia:" | Arg = "Resultado de la potencia:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Resultado de la potencia:") | 2     | Invoca rutina de salida en pantalla.
+  PARAM resEntero    | Arg = resEntero    | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir(resEntero) | 2     | Invoca rutina de salida en pantalla.
+  L33:               | Etiqueta L33       | 0     | Etiqueta de destino para saltos.
+  L29:               | Etiqueta L29       | 0     | Etiqueta de destino para saltos.
+  L24:               | Etiqueta L24       | 0     | Etiqueta de destino para saltos.
+  L21:               | Etiqueta L21       | 0     | Etiqueta de destino para saltos.
+  L18:               | Etiqueta L18       | 0     | Etiqueta de destino para saltos.
+  L15:               | Etiqueta L15       | 0     | Etiqueta de destino para saltos.
+  L12:               | Etiqueta L12       | 0     | Etiqueta de destino para saltos.
+  L9:                | Etiqueta L9        | 0     | Etiqueta de destino para saltos.
+  L6:                | Etiqueta L6        | 0     | Etiqueta de destino para saltos.
+  BR L1              | Salto a L1         | 1     | Salto incondicional a la etiqueta L1.
+  L3:                | Etiqueta L3        | 0     | Etiqueta de destino para saltos.
+  PARAM "Ejecucion finalizada correctamente." | Arg = "Ejecucion finalizada correctamente." | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Ejecucion finalizada correctamente.") | 2     | Invoca rutina de salida en pantalla.
+  ------------------------------------------------------------------------------------
+  COSTO TOTAL                             | 344   |
+========================================================================================

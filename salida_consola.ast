@@ -1,0 +1,27 @@
+└── PROGRAMA
+    ├── BLOQUE_DECLARACION
+    │   ├── DECLARACION  tipo=entero  id=i  ref=100  [línea 2]
+    │   └── DECLARACION  tipo=entero  id=suma  ref=101  [línea 3]
+    └── BLOQUE_INSTRUCCIONES
+        ├── ASIGNACION  suma (ref=101)  [linea 5]
+        │   └── NUM  0  [linea 5]
+        ├── PARA  [linea 6]
+        │   ├── INICIALIZACION
+        │   │   └── ASIGNACION  i (ref=100)  [linea 6]
+        │   │       └── NUM  1  [linea 6]
+        │   ├── CONDICION
+        │   │   └── EXP_BINARIA  op='<='  [linea 6]
+        │   │       ├── ID  'i'  (ref=100)  [linea 6]
+        │   │       └── NUM  5  [linea 6]
+        │   ├── INCREMENTO
+        │   │   └── ASIGNACION  i (ref=100)  [linea 6]
+        │   │       └── EXP_BINARIA  op='+'  [linea 6]
+        │   │           ├── ID  'i'  (ref=100)  [linea 6]
+        │   │           └── NUM  1  [linea 6]
+        │   └── BLOQUE_INSTRUCCIONES
+        │       └── ASIGNACION  suma (ref=101)  [linea 7]
+        │           └── EXP_BINARIA  op='+'  [linea 7]
+        │               ├── ID  'suma'  (ref=101)  [linea 7]
+        │               └── ID  'i'  (ref=100)  [linea 7]
+        └── IMPRIMIR  [linea 9]
+            └── ID  'suma'  (ref=101)  [linea 9]

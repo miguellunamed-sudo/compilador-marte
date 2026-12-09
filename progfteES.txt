@@ -1,0 +1,36 @@
+declara
+    entero contador;
+    entero limite;
+    flotante resultado;
+    cad saludo;
+    bool esValido;
+    entero numero;
+inic
+    saludo = "Iniciando prueba de errores";
+    imprimir(saludo);
+    numero = 5 + 9;
+    imprimir(numero);
+    
+    // ERROR 1: Asignación de tipos incompatibles (cad a entero)
+    limite = "cinco";
+    
+    // ERROR 2: Uso de variable no declarada
+    velocidad = 120;
+    
+    // ERROR 3: Operación aritmética inválida (entero + cad)
+    resultado = limite + saludo;
+    
+    // ERROR 4: Condición que no es booleana en un 'si'
+    si (limite) {
+        imprimir("Esto no deberia pasar");
+    } sino {
+        imprimir("Tampoco esto");
+    }
+    
+    // ERROR 5: Uso de operadores lógicos (&&) con tipos numéricos
+    mientras (limite && resultado) {
+        contador = contador + 1;
+    }
+    
+    retornar nulo;
+fin
