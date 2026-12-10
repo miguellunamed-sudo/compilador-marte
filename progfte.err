@@ -1,0 +1,11 @@
+==========================================================
+           REPORTE DE ERRORES DE COMPILACION
+==========================================================
+
+[ERRORES SINTACTICOS]
+  Error sintactico  |  Linea 63  |  Token: [Resultado]          |  Se esperaba ')' despues del argumento de 'imprimir'.
+  Error sintactico  |  Linea 113  |  Token: []                   |  Se esperaba '}' para cerrar el bloque del 'sino'.
+  Error sintactico  |  Linea 113  |  Token: []                   |  Se esperaba '}' para cerrar el bloque del 'sino'.
+  Error sintactico  |  Linea 113  |  Token: []                   |  Se esperaba '}' para cerrar el bloque del 'sino'.
+  Error sintactico  |  Linea 113  |  Token: []                   |  Se esperaba '}' para cerrar el cuerpo del 'mientras'.
+  Error sintactico  |  Linea 113  |  Token: []                   |  Se esperaba 'fin' al terminar el bloque de instrucciones.

@@ -3,32 +3,32 @@
 ============================================================
   [INICIO] Iniciando recorrido del AST para validación semántica...
 
-  • Evaluando ASIGNACIÓN a 'titulo' (Línea 19)
-  • Cargar Literal Cadena en línea 19
+  • Evaluando ASIGNACIÓN a 'titulo' (Línea 21)
+  • Cargar Literal Cadena en línea 21
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
     └─> [OK] Asignación válida: 'cad' es compatible con 'titulo' (cad)
-  • Evaluando Sentencia IMPRIMIR (Línea 20)
-  • Buscando Identificador 'titulo' en Tabla de Símbolos (Línea 20)
+  • Evaluando Sentencia IMPRIMIR (Línea 22)
+  • Buscando Identificador 'titulo' en Tabla de Símbolos (Línea 22)
     └─> Encontrado: ID 'titulo' tiene tipo 'cad'
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando ASIGNACIÓN a 'continuar' (Línea 22)
-  • Cargar Literal Booleano en línea 22
+  • Evaluando ASIGNACIÓN a 'continuar' (Línea 24)
+  • Cargar Literal Booleano en línea 24
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Asignación válida: 'bool' es compatible con 'continuar' (bool)
-  • Evaluando ASIGNACIÓN a 'resFlotante' (Línea 23)
-  • Cargar Literal Numérico (0.0) en línea 23
+  • Evaluando ASIGNACIÓN a 'resFlotante' (Línea 25)
+  • Cargar Literal Numérico (0.0) en línea 25
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resFlotante' (flotante)
-  • Evaluando Bucle MIENTRAS (Línea 25)
-  • Evaluando Expresión Binaria con Op '==' (Línea 25)
-  • Buscando Identificador 'continuar' en Tabla de Símbolos (Línea 25)
+  • Evaluando Bucle MIENTRAS (Línea 27)
+  • Evaluando Expresión Binaria con Op '==' (Línea 27)
+  • Buscando Identificador 'continuar' en Tabla de Símbolos (Línea 27)
     └─> Encontrado: ID 'continuar' tiene tipo 'bool'
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
-  • Cargar Literal Booleano en línea 25
+  • Cargar Literal Booleano en línea 27
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool, bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
@@ -36,14 +36,6 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición del 'mientras' es de tipo válida ('bool')
-  • Evaluando Sentencia IMPRIMIR (Línea 26)
-  • Cargar Literal Cadena en línea 26
-    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
-    └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 27)
-  • Cargar Literal Cadena en línea 27
-    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
-    └─> [PILA] POP:  'cad'  |  Estado actual: []
   • Evaluando Sentencia IMPRIMIR (Línea 28)
   • Cargar Literal Cadena en línea 28
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
@@ -72,14 +64,26 @@
   • Cargar Literal Cadena en línea 34
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia LEER en var 'opcion' (Línea 35)
+  • Evaluando Sentencia IMPRIMIR (Línea 35)
+  • Cargar Literal Cadena en línea 35
+    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
+    └─> [PILA] POP:  'cad'  |  Estado actual: []
+  • Evaluando Sentencia IMPRIMIR (Línea 36)
+  • Cargar Literal Cadena en línea 36
+    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
+    └─> [PILA] POP:  'cad'  |  Estado actual: []
+  • Evaluando Sentencia IMPRIMIR (Línea 37)
+  • Cargar Literal Cadena en línea 37
+    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
+    └─> [PILA] POP:  'cad'  |  Estado actual: []
+  • Evaluando Sentencia LEER en var 'opcion' (Línea 38)
     └─> [OK] Variable 'opcion' declarada correctamente.
-  • Evaluando Estructura SI (Línea 37)
-  • Evaluando Expresión Binaria con Op '==' (Línea 37)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 37)
+  • Evaluando Estructura SI (Línea 40)
+  • Evaluando Expresión Binaria con Op '==' (Línea 40)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 40)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (0.0) en línea 37
+  • Cargar Literal Numérico (0.0) en línea 40
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -87,32 +91,32 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando ASIGNACIÓN a 'continuar' (Línea 38)
-  • Cargar Literal Booleano en línea 38
+  • Evaluando ASIGNACIÓN a 'continuar' (Línea 41)
+  • Cargar Literal Booleano en línea 41
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Asignación válida: 'bool' es compatible con 'continuar' (bool)
-  • Evaluando Sentencia IMPRIMIR (Línea 39)
-  • Cargar Literal Cadena en línea 39
+  • Evaluando Sentencia IMPRIMIR (Línea 42)
+  • Cargar Literal Cadena en línea 42
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Estructura SI (Línea 41)
-  • Evaluando Expresión Binaria con Op '||' (Línea 41)
-  • Evaluando Expresión Binaria con Op '<' (Línea 41)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 41)
+  • Evaluando Estructura SI (Línea 44)
+  • Evaluando Expresión Binaria con Op '||' (Línea 44)
+  • Evaluando Expresión Binaria con Op '<' (Línea 44)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 44)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (0.0) en línea 41
+  • Cargar Literal Numérico (0.0) en línea 44
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> Operación Relacional: entero < entero => bool
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
-  • Evaluando Expresión Binaria con Op '>' (Línea 41)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 41)
+  • Evaluando Expresión Binaria con Op '>' (Línea 44)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 44)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [bool, entero]
-  • Cargar Literal Numérico (6.0) en línea 41
+  • Cargar Literal Numérico (7.0) en línea 44
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [bool, entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [bool, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [bool]
@@ -124,22 +128,22 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando Sentencia IMPRIMIR (Línea 42)
-  • Cargar Literal Cadena en línea 42
+  • Evaluando Sentencia IMPRIMIR (Línea 45)
+  • Cargar Literal Cadena en línea 45
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 44)
-  • Cargar Literal Cadena en línea 44
+  • Evaluando Sentencia IMPRIMIR (Línea 47)
+  • Cargar Literal Cadena en línea 47
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia LEER en var 'num1' (Línea 45)
+  • Evaluando Sentencia LEER en var 'num1' (Línea 48)
     └─> [OK] Variable 'num1' declarada correctamente.
-  • Evaluando Estructura SI (Línea 47)
-  • Evaluando Expresión Binaria con Op '==' (Línea 47)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 47)
+  • Evaluando Estructura SI (Línea 50)
+  • Evaluando Expresión Binaria con Op '==' (Línea 50)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 50)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (6.0) en línea 47
+  • Cargar Literal Numérico (6.0) en línea 50
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -147,9 +151,9 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando ASIGNACIÓN a 'negativo' (Línea 48)
-  • Evaluando Expresión Unaria con Op '-' (Línea 48)
-  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 48)
+  • Evaluando ASIGNACIÓN a 'negativo' (Línea 51)
+  • Evaluando Expresión Unaria con Op '-' (Línea 51)
+  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 51)
     └─> Encontrado: ID 'num1' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -157,27 +161,27 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'negativo' (entero)
-  • Evaluando Sentencia IMPRIMIR (Línea 49)
-  • Cargar Literal Cadena en línea 49
-    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
-    └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 50)
-  • Buscando Identificador 'negativo' en Tabla de Símbolos (Línea 50)
-    └─> Encontrado: ID 'negativo' tiene tipo 'entero'
-    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-    └─> [PILA] POP:  'entero'  |  Estado actual: []
   • Evaluando Sentencia IMPRIMIR (Línea 52)
   • Cargar Literal Cadena en línea 52
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia LEER en var 'num2' (Línea 53)
+  • Evaluando Sentencia IMPRIMIR (Línea 53)
+  • Buscando Identificador 'negativo' en Tabla de Símbolos (Línea 53)
+    └─> Encontrado: ID 'negativo' tiene tipo 'entero'
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: []
+  • Evaluando Sentencia IMPRIMIR (Línea 55)
+  • Cargar Literal Cadena en línea 55
+    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
+    └─> [PILA] POP:  'cad'  |  Estado actual: []
+  • Evaluando Sentencia LEER en var 'num2' (Línea 56)
     └─> [OK] Variable 'num2' declarada correctamente.
-  • Evaluando Estructura SI (Línea 55)
-  • Evaluando Expresión Binaria con Op '==' (Línea 55)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 55)
+  • Evaluando Estructura SI (Línea 58)
+  • Evaluando Expresión Binaria con Op '==' (Línea 58)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 58)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (1.0) en línea 55
+  • Cargar Literal Numérico (1.0) en línea 58
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -185,12 +189,12 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 56)
-  • Evaluando Expresión Binaria con Op '+' (Línea 56)
-  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 56)
+  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 59)
+  • Evaluando Expresión Binaria con Op '+' (Línea 59)
+  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 59)
     └─> Encontrado: ID 'num1' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 56)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 59)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
@@ -199,12 +203,12 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resEntero' (entero)
-  • Evaluando ASIGNACIÓN a 'resFlotante' (Línea 57)
-  • Evaluando Expresión Binaria con Op '+' (Línea 57)
-  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 57)
+  • Evaluando ASIGNACIÓN a 'resFlotante' (Línea 60)
+  • Evaluando Expresión Binaria con Op '+' (Línea 60)
+  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 60)
     └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (0.0) en línea 57
+  • Cargar Literal Numérico (0.0) en línea 60
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -212,21 +216,21 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resFlotante' (flotante)
-  • Evaluando Sentencia IMPRIMIR (Línea 58)
-  • Cargar Literal Cadena en línea 58
+  • Evaluando Sentencia IMPRIMIR (Línea 61)
+  • Cargar Literal Cadena en línea 61
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 59)
-  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 59)
+  • Evaluando Sentencia IMPRIMIR (Línea 62)
+  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 62)
     └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
-  • Evaluando Estructura SI (Línea 61)
-  • Evaluando Expresión Binaria con Op '==' (Línea 61)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 61)
+  • Evaluando Estructura SI (Línea 64)
+  • Evaluando Expresión Binaria con Op '==' (Línea 64)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 64)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (2.0) en línea 61
+  • Cargar Literal Numérico (2.0) en línea 64
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -234,12 +238,12 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 62)
-  • Evaluando Expresión Binaria con Op '-' (Línea 62)
-  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 62)
+  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 65)
+  • Evaluando Expresión Binaria con Op '-' (Línea 65)
+  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 65)
     └─> Encontrado: ID 'num1' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 62)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 65)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
@@ -248,21 +252,21 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resEntero' (entero)
-  • Evaluando Sentencia IMPRIMIR (Línea 63)
-  • Cargar Literal Cadena en línea 63
+  • Evaluando Sentencia IMPRIMIR (Línea 66)
+  • Cargar Literal Cadena en línea 66
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 64)
-  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 64)
+  • Evaluando Sentencia IMPRIMIR (Línea 67)
+  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 67)
     └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
-  • Evaluando Estructura SI (Línea 66)
-  • Evaluando Expresión Binaria con Op '==' (Línea 66)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 66)
+  • Evaluando Estructura SI (Línea 69)
+  • Evaluando Expresión Binaria con Op '==' (Línea 69)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 69)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (3.0) en línea 66
+  • Cargar Literal Numérico (3.0) en línea 69
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -270,12 +274,12 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 67)
-  • Evaluando Expresión Binaria con Op '*' (Línea 67)
-  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 67)
+  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 70)
+  • Evaluando Expresión Binaria con Op '*' (Línea 70)
+  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 70)
     └─> Encontrado: ID 'num1' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 67)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 70)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
@@ -284,21 +288,21 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resEntero' (entero)
-  • Evaluando Sentencia IMPRIMIR (Línea 68)
-  • Cargar Literal Cadena en línea 68
+  • Evaluando Sentencia IMPRIMIR (Línea 71)
+  • Cargar Literal Cadena en línea 71
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 69)
-  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 69)
+  • Evaluando Sentencia IMPRIMIR (Línea 72)
+  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 72)
     └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
-  • Evaluando Estructura SI (Línea 71)
-  • Evaluando Expresión Binaria con Op '==' (Línea 71)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 71)
+  • Evaluando Estructura SI (Línea 74)
+  • Evaluando Expresión Binaria con Op '==' (Línea 74)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 74)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (4.0) en línea 71
+  • Cargar Literal Numérico (4.0) en línea 74
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -306,12 +310,12 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando ASIGNACIÓN a 'divisorValido' (Línea 72)
-  • Evaluando Expresión Binaria con Op '!=' (Línea 72)
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 72)
+  • Evaluando ASIGNACIÓN a 'divisorValido' (Línea 75)
+  • Evaluando Expresión Binaria con Op '!=' (Línea 75)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 75)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (0.0) en línea 72
+  • Cargar Literal Numérico (0.0) en línea 75
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -319,17 +323,17 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Asignación válida: 'bool' es compatible con 'divisorValido' (bool)
-  • Evaluando Estructura SI (Línea 73)
-  • Evaluando Expresión Binaria con Op '&&' (Línea 73)
-  • Buscando Identificador 'divisorValido' en Tabla de Símbolos (Línea 73)
+  • Evaluando Estructura SI (Línea 76)
+  • Evaluando Expresión Binaria con Op '&&' (Línea 76)
+  • Buscando Identificador 'divisorValido' en Tabla de Símbolos (Línea 76)
     └─> Encontrado: ID 'divisorValido' tiene tipo 'bool'
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
-  • Evaluando Expresión Unaria con Op '!' (Línea 73)
-  • Evaluando Expresión Binaria con Op '==' (Línea 73)
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 73)
+  • Evaluando Expresión Unaria con Op '!' (Línea 76)
+  • Evaluando Expresión Binaria con Op '==' (Línea 76)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 76)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [bool, entero]
-  • Cargar Literal Numérico (0.0) en línea 73
+  • Cargar Literal Numérico (0.0) en línea 76
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [bool, entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [bool, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [bool]
@@ -344,12 +348,12 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 74)
-  • Evaluando Expresión Binaria con Op '/' (Línea 74)
-  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 74)
+  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 77)
+  • Evaluando Expresión Binaria con Op '/' (Línea 77)
+  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 77)
     └─> Encontrado: ID 'num1' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 74)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 77)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
@@ -358,25 +362,25 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resEntero' (entero)
-  • Evaluando Sentencia IMPRIMIR (Línea 75)
-  • Cargar Literal Cadena en línea 75
-    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
-    └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 76)
-  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 76)
-    └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
-    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-    └─> [PILA] POP:  'entero'  |  Estado actual: []
   • Evaluando Sentencia IMPRIMIR (Línea 78)
   • Cargar Literal Cadena en línea 78
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Estructura SI (Línea 81)
-  • Evaluando Expresión Binaria con Op '==' (Línea 81)
-  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 81)
+  • Evaluando Sentencia IMPRIMIR (Línea 79)
+  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 79)
+    └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: []
+  • Evaluando Sentencia IMPRIMIR (Línea 81)
+  • Cargar Literal Cadena en línea 81
+    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
+    └─> [PILA] POP:  'cad'  |  Estado actual: []
+  • Evaluando Estructura SI (Línea 84)
+  • Evaluando Expresión Binaria con Op '==' (Línea 84)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 84)
     └─> Encontrado: ID 'opcion' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (5.0) en línea 81
+  • Cargar Literal Numérico (5.0) en línea 84
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -384,12 +388,12 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando Estructura SI (Línea 82)
-  • Evaluando Expresión Binaria con Op '<' (Línea 82)
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 82)
+  • Evaluando Estructura SI (Línea 85)
+  • Evaluando Expresión Binaria con Op '<' (Línea 85)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 85)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (0.0) en línea 82
+  • Cargar Literal Numérico (0.0) en línea 85
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -397,26 +401,26 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición de 'si' es de tipo válida ('bool')
-  • Evaluando Sentencia IMPRIMIR (Línea 83)
-  • Cargar Literal Cadena en línea 83
+  • Evaluando Sentencia IMPRIMIR (Línea 86)
+  • Cargar Literal Cadena en línea 86
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 85)
-  • Cargar Literal Numérico (1.0) en línea 85
+  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 88)
+  • Cargar Literal Numérico (1.0) en línea 88
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resEntero' (entero)
-  • Evaluando Bucle PARA (Línea 86)
-  • Evaluando ASIGNACIÓN a 'i' (Línea 86)
-  • Cargar Literal Numérico (0.0) en línea 86
+  • Evaluando Bucle PARA (Línea 89)
+  • Evaluando ASIGNACIÓN a 'i' (Línea 89)
+  • Cargar Literal Numérico (0.0) en línea 89
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'i' (entero)
-  • Evaluando Expresión Binaria con Op '<' (Línea 86)
-  • Buscando Identificador 'i' en Tabla de Símbolos (Línea 86)
+  • Evaluando Expresión Binaria con Op '<' (Línea 89)
+  • Buscando Identificador 'i' en Tabla de Símbolos (Línea 89)
     └─> Encontrado: ID 'i' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 86)
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 89)
     └─> Encontrado: ID 'num2' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
@@ -425,12 +429,12 @@
     └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
     └─> [PILA] POP:  'bool'  |  Estado actual: []
     └─> [OK] Condición del 'para' es válida ('bool')
-  • Evaluando ASIGNACIÓN a 'i' (Línea 86)
-  • Evaluando Expresión Binaria con Op '+' (Línea 86)
-  • Buscando Identificador 'i' en Tabla de Símbolos (Línea 86)
+  • Evaluando ASIGNACIÓN a 'i' (Línea 89)
+  • Evaluando Expresión Binaria con Op '+' (Línea 89)
+  • Buscando Identificador 'i' en Tabla de Símbolos (Línea 89)
     └─> Encontrado: ID 'i' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Cargar Literal Numérico (1.0) en línea 86
+  • Cargar Literal Numérico (1.0) en línea 89
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
@@ -438,12 +442,12 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'i' (entero)
-  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 87)
-  • Evaluando Expresión Binaria con Op '*' (Línea 87)
-  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 87)
+  • Evaluando ASIGNACIÓN a 'resEntero' (Línea 90)
+  • Evaluando Expresión Binaria con Op '*' (Línea 90)
+  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 90)
     └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
-  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 87)
+  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 90)
     └─> Encontrado: ID 'num1' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
@@ -452,21 +456,78 @@
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
     └─> [OK] Asignación válida: 'entero' es compatible con 'resEntero' (entero)
-  • Evaluando Sentencia IMPRIMIR (Línea 89)
-  • Cargar Literal Cadena en línea 89
+  • Evaluando Sentencia IMPRIMIR (Línea 92)
+  • Cargar Literal Cadena en línea 92
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 90)
-  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 90)
+  • Evaluando Sentencia IMPRIMIR (Línea 93)
+  • Buscando Identificador 'resEntero' en Tabla de Símbolos (Línea 93)
     └─> Encontrado: ID 'resEntero' tiene tipo 'entero'
     └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
     └─> [PILA] POP:  'entero'  |  Estado actual: []
-  • Evaluando Sentencia IMPRIMIR (Línea 102)
-  • Cargar Literal Cadena en línea 102
+  • Evaluando Estructura SI (Línea 96)
+  • Evaluando Expresión Binaria con Op '==' (Línea 96)
+  • Buscando Identificador 'opcion' en Tabla de Símbolos (Línea 96)
+    └─> Encontrado: ID 'opcion' tiene tipo 'entero'
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
+  • Cargar Literal Numérico (7.0) en línea 96
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: []
+    └─> Operación Relacional: entero == entero => bool
+    └─> [PILA] PUSH: 'bool'  |  Estado actual: [bool]
+    └─> [PILA] POP:  'bool'  |  Estado actual: []
+    └─> [OK] Condición de 'si' es de tipo válida ('bool')
+  • Evaluando Sentencia IMPRIMIR (Línea 97)
+  • Cargar Literal Cadena en línea 97
     └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
     └─> [PILA] POP:  'cad'  |  Estado actual: []
-  • Evaluando Sentencia RETORNAR (Línea 103)
-  • Cargar Literal Nulo en línea 103
+  • Evaluando Sentencia LEER en var 'num3' (Línea 98)
+    └─> [OK] Variable 'num3' declarada correctamente.
+  • Evaluando ASIGNACIÓN a 'promedio' (Línea 99)
+  • Evaluando Expresión Binaria con Op '/' (Línea 99)
+  • Evaluando Expresión Binaria con Op '+' (Línea 99)
+  • Evaluando Expresión Binaria con Op '+' (Línea 99)
+  • Buscando Identificador 'num1' en Tabla de Símbolos (Línea 99)
+    └─> Encontrado: ID 'num1' tiene tipo 'entero'
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
+  • Buscando Identificador 'num2' en Tabla de Símbolos (Línea 99)
+    └─> Encontrado: ID 'num2' tiene tipo 'entero'
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: []
+    └─> Operación Aritmética: entero + entero => entero
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
+  • Buscando Identificador 'num3' en Tabla de Símbolos (Línea 99)
+    └─> Encontrado: ID 'num3' tiene tipo 'entero'
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: []
+    └─> Operación Aritmética: entero + entero => entero
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
+  • Cargar Literal Numérico (3.0) en línea 99
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero, entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: [entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: []
+    └─> Operación Aritmética: entero / entero => entero
+    └─> [PILA] PUSH: 'entero'  |  Estado actual: [entero]
+    └─> [PILA] POP:  'entero'  |  Estado actual: []
+    └─> [OK] Asignación válida: 'entero' es compatible con 'promedio' (flotante)
+  • Evaluando Sentencia IMPRIMIR (Línea 100)
+  • Cargar Literal Cadena en línea 100
+    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
+    └─> [PILA] POP:  'cad'  |  Estado actual: []
+  • Evaluando Sentencia IMPRIMIR (Línea 101)
+  • Buscando Identificador 'promedio' en Tabla de Símbolos (Línea 101)
+    └─> Encontrado: ID 'promedio' tiene tipo 'flotante'
+    └─> [PILA] PUSH: 'flotante'  |  Estado actual: [flotante]
+    └─> [PILA] POP:  'flotante'  |  Estado actual: []
+  • Evaluando Sentencia IMPRIMIR (Línea 113)
+  • Cargar Literal Cadena en línea 113
+    └─> [PILA] PUSH: 'cad'  |  Estado actual: [cad]
+    └─> [PILA] POP:  'cad'  |  Estado actual: []
+  • Evaluando Sentencia RETORNAR (Línea 114)
+  • Cargar Literal Nulo en línea 114
     └─> [PILA] PUSH: 'nulo'  |  Estado actual: [nulo]
     └─> [PILA] POP:  'nulo'  |  Estado actual: []
 

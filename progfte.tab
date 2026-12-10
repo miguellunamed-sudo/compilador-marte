@@ -6,11 +6,13 @@
   opcion          | REF: 100 | TIPO: entero   | Linea decl.: 8
   num1            | REF: 101 | TIPO: entero   | Linea decl.: 9
   num2            | REF: 102 | TIPO: entero   | Linea decl.: 10
-  resEntero       | REF: 103 | TIPO: entero   | Linea decl.: 11
-  i               | REF: 104 | TIPO: entero   | Linea decl.: 12
-  negativo        | REF: 105 | TIPO: entero   | Linea decl.: 13
-  resFlotante     | REF: 106 | TIPO: flotante | Linea decl.: 14
-  titulo          | REF: 107 | TIPO: cad      | Linea decl.: 15
-  continuar       | REF: 108 | TIPO: bool     | Linea decl.: 16
-  divisorValido   | REF: 109 | TIPO: bool     | Linea decl.: 17
+  num3            | REF: 103 | TIPO: entero   | Linea decl.: 11
+  resEntero       | REF: 104 | TIPO: entero   | Linea decl.: 12
+  i               | REF: 105 | TIPO: entero   | Linea decl.: 13
+  negativo        | REF: 106 | TIPO: entero   | Linea decl.: 14
+  resFlotante     | REF: 107 | TIPO: flotante | Linea decl.: 15
+  promedio        | REF: 108 | TIPO: flotante | Linea decl.: 16
+  titulo          | REF: 109 | TIPO: cad      | Linea decl.: 17
+  continuar       | REF: 110 | TIPO: bool     | Linea decl.: 18
+  divisorValido   | REF: 111 | TIPO: bool     | Linea decl.: 19
 ==========================================================

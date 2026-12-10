@@ -18,10 +18,12 @@ include macros.inc
     opcion          dw 0    ; tipo: entero
     num1            dw 0    ; tipo: entero
     num2            dw 0    ; tipo: entero
+    num3            dw 0    ; tipo: entero
     resEntero       dw 0    ; tipo: entero
     i               dw 0    ; tipo: entero
     negativo        dw 0    ; tipo: entero
     resFlotante     dw 0    ; tipo: flotante
+    promedio        dw 0    ; tipo: flotante
     titulo          dw 0    ; tipo: cad
     continuar       dw 0    ; tipo: bool
     divisorValido   dw 0    ; tipo: bool
@@ -43,6 +45,9 @@ include macros.inc
     t21             dw 0
     t22             dw 0
     t23             dw 0
+    t26             dw 0
+    t27             dw 0
+    t28             dw 0
 
     ; Cadenas literales
     str_1           db '=== CALCULADORA MARTE 8086 ===', '$'
@@ -53,21 +58,24 @@ include macros.inc
     str_6           db '4. Division (con validacion)', '$'
     str_7           db '5. Potencia (ciclo para)', '$'
     str_8           db '6. Invertir signo (unario -)', '$'
-    str_9           db '0. Salir', '$'
-    str_10          db 'Elija una opcion:', '$'
-    str_11          db 'Saliendo de la calculadora...', '$'
-    str_12          db 'Error: Opcion fuera de rango.', '$'
-    str_13          db 'Ingrese el primer numero:', '$'
-    str_14          db 'El numero con signo invertido es:', '$'
-    str_15          db 'Ingrese el segundo numero:', '$'
-    str_16          db 'Resultado de la suma:', '$'
-    str_17          db 'Resultado de la resta:', '$'
-    str_18          db 'Resultado de la multiplicacion:', '$'
-    str_19          db 'Cociente de la division:', '$'
-    str_20          db 'Error matematico: Division entre cero no permitida.', '$'
-    str_21          db 'Error: El exponente debe ser positivo.', '$'
-    str_22          db 'Resultado de la potencia:', '$'
-    str_23          db 'Ejecucion finalizada correctamente.', '$'
+    str_9           db '7. Promedio', '$'
+    str_10          db '0. Salir', '$'
+    str_11          db 'Elija una opcion:', '$'
+    str_12          db 'Saliendo de la calculadora...', '$'
+    str_13          db 'Error: Opcion fuera de rango.', '$'
+    str_14          db 'Ingrese el primer numero:', '$'
+    str_15          db 'El numero con signo invertido es:', '$'
+    str_16          db 'Ingrese el segundo numero:', '$'
+    str_17          db 'Resultado de la suma:', '$'
+    str_18          db 'Resultado de la resta:', '$'
+    str_19          db 'Resultado de la multiplicacion:', '$'
+    str_20          db 'Cociente de la division:', '$'
+    str_21          db 'Error matematico: Division entre cero no permitida.', '$'
+    str_22          db 'Error: El exponente debe ser positivo.', '$'
+    str_23          db 'Resultado de la potencia:', '$'
+    str_24          db 'Ingrese el tercer numero:', '$'
+    str_25          db 'Resultado del promedio:', '$'
+    str_26          db 'Ejecucion finalizada correctamente.', '$'
 
 .code
 main proc
@@ -181,7 +189,7 @@ L2:
     int 21h
     call PRINT_NL
 
-    ; param "0. Salir"
+    ; param "7. Promedio"
 
     ; call imprimir, 1
     lea dx, str_9
@@ -189,10 +197,18 @@ L2:
     int 21h
     call PRINT_NL
 
-    ; param "Elija una opcion:"
+    ; param "0. Salir"
 
     ; call imprimir, 1
     lea dx, str_10
+    mov ah, 09h
+    int 21h
+    call PRINT_NL
+
+    ; param "Elija una opcion:"
+
+    ; call imprimir, 1
+    lea dx, str_11
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -233,7 +249,7 @@ L4:
     ; param "Saliendo de la calculadora..."
 
     ; call imprimir, 1
-    lea dx, str_11
+    lea dx, str_12
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -254,9 +270,9 @@ CMP_T5:
     mov t3, 1
 CMP_F6:
 
-    ; t4 = opcion > 6
+    ; t4 = opcion > 7
     mov ax, opcion
-    cmp ax, 6
+    cmp ax, 7
     jg CMP_T7
     mov t4, 0
     jmp CMP_F8
@@ -283,7 +299,7 @@ L7:
     ; param "Error: Opcion fuera de rango."
 
     ; call imprimir, 1
-    lea dx, str_12
+    lea dx, str_13
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -297,7 +313,7 @@ L8:
     ; param "Ingrese el primer numero:"
 
     ; call imprimir, 1
-    lea dx, str_13
+    lea dx, str_14
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -339,7 +355,7 @@ L10:
     ; param "El numero con signo invertido es:"
 
     ; call imprimir, 1
-    lea dx, str_14
+    lea dx, str_15
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -360,7 +376,7 @@ L11:
     ; param "Ingrese el segundo numero:"
 
     ; call imprimir, 1
-    lea dx, str_15
+    lea dx, str_16
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -406,7 +422,7 @@ L13:
     ; param "Resultado de la suma:"
 
     ; call imprimir, 1
-    lea dx, str_16
+    lea dx, str_17
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -453,7 +469,7 @@ L16:
     ; param "Resultado de la resta:"
 
     ; call imprimir, 1
-    lea dx, str_17
+    lea dx, str_18
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -501,7 +517,7 @@ L19:
     ; param "Resultado de la multiplicacion:"
 
     ; call imprimir, 1
-    lea dx, str_18
+    lea dx, str_19
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -591,7 +607,7 @@ L25:
     ; param "Cociente de la division:"
 
     ; call imprimir, 1
-    lea dx, str_19
+    lea dx, str_20
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -612,7 +628,7 @@ L26:
     ; param "Error matematico: Division entre cero no permitida."
 
     ; call imprimir, 1
-    lea dx, str_20
+    lea dx, str_21
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -671,7 +687,7 @@ L31:
     ; param "Error: El exponente debe ser positivo."
 
     ; call imprimir, 1
-    lea dx, str_21
+    lea dx, str_22
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -734,7 +750,7 @@ L36:
     ; param "Resultado de la potencia:"
 
     ; call imprimir, 1
-    lea dx, str_22
+    lea dx, str_23
     mov ah, 09h
     int 21h
     call PRINT_NL
@@ -749,8 +765,86 @@ L36:
     ; L33:
 L33:
 
+    ; goto L30
+    jmp L30
+
     ; L29:
 L29:
+
+    ; t26 = opcion == 7
+    mov ax, opcion
+    cmp ax, 7
+    je CMP_T29
+    mov t26, 0
+    jmp CMP_F30
+CMP_T29:
+    mov t26, 1
+CMP_F30:
+
+    ; if t26 goto L37
+    mov ax, t26
+    cmp ax, 0
+    jne L37
+
+    ; goto L38
+    jmp L38
+
+    ; L37:
+L37:
+
+    ; param "Ingrese el tercer numero:"
+
+    ; call imprimir, 1
+    lea dx, str_24
+    mov ah, 09h
+    int 21h
+    call PRINT_NL
+
+    ; call leer, 0, num3
+    lea dx, prompt_leer
+    mov ah, 09h
+    int 21h
+    call SCAN_NUM
+    mov num3, ax
+    call PRINT_NL
+
+    ; t27 = num1 + num2
+    mov ax, num1
+    add ax, num2
+    mov t27, ax
+
+    ; t28 = t27 + num3
+    mov ax, t27
+    add ax, num3
+    mov t28, ax
+
+    ; promedio = t28 / 3
+    mov ax, t28
+    cwd
+    mov bx, 3
+    idiv bx
+    mov promedio, ax
+
+    ; param "Resultado del promedio:"
+
+    ; call imprimir, 1
+    lea dx, str_25
+    mov ah, 09h
+    int 21h
+    call PRINT_NL
+
+    ; param promedio
+
+    ; call imprimir, 1
+    mov ax, promedio
+    call PRINT_NUM
+    call PRINT_NL
+
+    ; L38:
+L38:
+
+    ; L30:
+L30:
 
     ; L24:
 L24:
@@ -782,7 +876,7 @@ L3:
     ; param "Ejecucion finalizada correctamente."
 
     ; call imprimir, 1
-    lea dx, str_23
+    lea dx, str_26
     mov ah, 09h
     int 21h
     call PRINT_NL

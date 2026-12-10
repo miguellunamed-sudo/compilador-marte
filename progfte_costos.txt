@@ -34,6 +34,8 @@
   CALL imprimir      | Imprimir("5. Potencia (ciclo para)") | 2     | Invoca rutina de salida en pantalla.
   PARAM "6. Invertir signo (unario -)" | Arg = "6. Invertir signo (unario -)" | 1     | Prepara parametro para llamada a subrutina.
   CALL imprimir      | Imprimir("6. Invertir signo (unario -)") | 2     | Invoca rutina de salida en pantalla.
+  PARAM "7. Promedio" | Arg = "7. Promedio" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("7. Promedio") | 2     | Invoca rutina de salida en pantalla.
   PARAM "0. Salir"   | Arg = "0. Salir"   | 1     | Prepara parametro para llamada a subrutina.
   CALL imprimir      | Imprimir("0. Salir") | 2     | Invoca rutina de salida en pantalla.
   PARAM "Elija una opcion:" | Arg = "Elija una opcion:" | 1     | Prepara parametro para llamada a subrutina.
@@ -58,7 +60,7 @@
   CMP R0, R1         | R0 < R1            | 1     | Compara los registros R0 y R1.
   ST t3, R0          | t3 = cond          | 2     | Guarda el resultado booleano en t3.
   LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
-  LD R1, #6          | R1 = 6             | 2     | Carga el literal 6 en R1.
+  LD R1, #7          | R1 = 7             | 2     | Carga el literal 7 en R1.
   CMP R0, R1         | R0 > R1            | 1     | Compara los registros R0 y R1.
   ST t4, R0          | t4 = cond          | 2     | Guarda el resultado booleano en t4.
   LD R0, t3          | R0 = t3            | 2     | Asigna el valor de memoria (t3) a R0.
@@ -242,7 +244,37 @@
   PARAM resEntero    | Arg = resEntero    | 1     | Prepara parametro para llamada a subrutina.
   CALL imprimir      | Imprimir(resEntero) | 2     | Invoca rutina de salida en pantalla.
   L33:               | Etiqueta L33       | 0     | Etiqueta de destino para saltos.
+  BR L30             | Salto a L30        | 1     | Salto incondicional a la etiqueta L30.
   L29:               | Etiqueta L29       | 0     | Etiqueta de destino para saltos.
+  LD R0, opcion      | R0 = opcion        | 2     | Asigna el valor de memoria (opcion) a R0.
+  LD R1, #7          | R1 = 7             | 2     | Carga el literal 7 en R1.
+  CMP R0, R1         | R0 == R1           | 1     | Compara los registros R0 y R1.
+  ST t26, R0         | t26 = cond         | 2     | Guarda el resultado booleano en t26.
+  LD R0, t26         | R0 = t26           | 2     | Asigna el valor de memoria (t26) a R0.
+  BNEZ R0, L37       | Si R0 != 0 -> L37  | 1     | Salto condicional si la expresion es verdadera.
+  BR L38             | Salto a L38        | 1     | Salto incondicional a la etiqueta L38.
+  L37:               | Etiqueta L37       | 0     | Etiqueta de destino para saltos.
+  PARAM "Ingrese el tercer numero:" | Arg = "Ingrese el tercer numero:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Ingrese el tercer numero:") | 2     | Invoca rutina de salida en pantalla.
+  CALL leer, num3    | num3 = entrada     | 2     | Invoca rutina de lectura por teclado.
+  LD R0, num1        | R0 = num1          | 2     | Asigna el valor de memoria (num1) a R0.
+  LD R1, num2        | R1 = num2          | 2     | Asigna el valor de memoria (num2) a R1.
+  ADD R0, R0, R1     | R0 = R0 + R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST t27, R0         | t27 = R0           | 2     | Almacena el resultado en memoria (t27).
+  LD R0, t27         | R0 = t27           | 2     | Asigna el valor de memoria (t27) a R0.
+  LD R1, num3        | R1 = num3          | 2     | Asigna el valor de memoria (num3) a R1.
+  ADD R0, R0, R1     | R0 = R0 + R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST t28, R0         | t28 = R0           | 2     | Almacena el resultado en memoria (t28).
+  LD R0, t28         | R0 = t28           | 2     | Asigna el valor de memoria (t28) a R0.
+  LD R1, #3          | R1 = 3             | 2     | Carga el literal 3 en R1.
+  DIV R0, R0, R1     | R0 = R0 / R1       | 1     | Opera R0 y R1 sin acceso adicional a memoria.
+  ST promedio, R0    | promedio = R0      | 2     | Almacena el resultado en memoria (promedio).
+  PARAM "Resultado del promedio:" | Arg = "Resultado del promedio:" | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir("Resultado del promedio:") | 2     | Invoca rutina de salida en pantalla.
+  PARAM promedio     | Arg = promedio     | 1     | Prepara parametro para llamada a subrutina.
+  CALL imprimir      | Imprimir(promedio) | 2     | Invoca rutina de salida en pantalla.
+  L38:               | Etiqueta L38       | 0     | Etiqueta de destino para saltos.
+  L30:               | Etiqueta L30       | 0     | Etiqueta de destino para saltos.
   L24:               | Etiqueta L24       | 0     | Etiqueta de destino para saltos.
   L21:               | Etiqueta L21       | 0     | Etiqueta de destino para saltos.
   L18:               | Etiqueta L18       | 0     | Etiqueta de destino para saltos.
@@ -255,5 +287,5 @@
   PARAM "Ejecucion finalizada correctamente." | Arg = "Ejecucion finalizada correctamente." | 1     | Prepara parametro para llamada a subrutina.
   CALL imprimir      | Imprimir("Ejecucion finalizada correctamente.") | 2     | Invoca rutina de salida en pantalla.
   ------------------------------------------------------------------------------------
-  COSTO TOTAL                             | 344   |
+  COSTO TOTAL                             | 391   |
 ========================================================================================

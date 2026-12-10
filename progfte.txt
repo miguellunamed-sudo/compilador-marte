@@ -8,10 +8,12 @@ declara
     entero opcion;
     entero num1;
     entero num2;
+    entero num3;
     entero resEntero;
     entero i;
     entero negativo;
     flotante resFlotante;
+    flotante promedio;
     cad titulo;
     bool continuar;
     bool divisorValido;
@@ -30,6 +32,7 @@ inic
         imprimir("4. Division (con validacion)");
         imprimir("5. Potencia (ciclo para)");
         imprimir("6. Invertir signo (unario -)");
+        imprimir("7. Promedio");
         imprimir("0. Salir");
         imprimir("Elija una opcion:");
         leer(opcion);
@@ -38,7 +41,7 @@ inic
             continuar = falso;
             imprimir("Saliendo de la calculadora...");
         } sino {
-            si (opcion < 0 || opcion > 6) {
+            si (opcion < 0 || opcion > 7) {
                 imprimir("Error: Opcion fuera de rango.");
             } sino {
                 imprimir("Ingrese el primer numero:");
@@ -88,6 +91,14 @@ inic
                                             }
                                             imprimir("Resultado de la potencia:");
                                             imprimir(resEntero);
+                                        }
+                                    } sino {
+                                        si (opcion == 7) {
+                                            imprimir("Ingrese el tercer numero:");
+                                            leer(num3);
+                                            promedio = (num1 + num2 + num3) / 3;
+                                            imprimir("Resultado del promedio:");
+                                            imprimir(promedio);
                                         }
                                     }
                                 }

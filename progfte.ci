@@ -25,6 +25,8 @@
   call imprimir, 1
   param "6. Invertir signo (unario -)"
   call imprimir, 1
+  param "7. Promedio"
+  call imprimir, 1
   param "0. Salir"
   call imprimir, 1
   param "Elija una opcion:"
@@ -40,7 +42,7 @@
   goto L6
   L5:
   t3 = opcion < 0
-  t4 = opcion > 6
+  t4 = opcion > 7
   t5 = t3 || t4
   if t5 goto L7
   goto L8
@@ -160,7 +162,25 @@
   param resEntero
   call imprimir, 1
   L33:
+  goto L30
   L29:
+  t26 = opcion == 7
+  if t26 goto L37
+  goto L38
+  L37:
+  param "Ingrese el tercer numero:"
+  call imprimir, 1
+  call leer, 0, num3
+  t27 = num1 + num2
+  t28 = t27 + num3
+  t29 = t28 / 3
+  promedio = t29
+  param "Resultado del promedio:"
+  call imprimir, 1
+  param promedio
+  call imprimir, 1
+  L38:
+  L30:
   L24:
   L21:
   L18:
@@ -202,6 +222,8 @@
   call     | imprimir     | 1            | -           
   param    | "6. Invertir signo (unario -)" | -            | -           
   call     | imprimir     | 1            | -           
+  param    | "7. Promedio" | -            | -           
+  call     | imprimir     | 1            | -           
   param    | "0. Salir"   | -            | -           
   call     | imprimir     | 1            | -           
   param    | "Elija una opcion:" | -            | -           
@@ -217,7 +239,7 @@
   goto     | -            | -            | L6          
   label    | -            | -            | L5          
   <        | opcion       | 0            | t3          
-  >        | opcion       | 6            | t4          
+  >        | opcion       | 7            | t4          
   ||       | t3           | t4           | t5          
   if       | t5           | -            | L7          
   goto     | -            | -            | L8          
@@ -337,7 +359,25 @@
   param    | resEntero    | -            | -           
   call     | imprimir     | 1            | -           
   label    | -            | -            | L33         
+  goto     | -            | -            | L30         
   label    | -            | -            | L29         
+  ==       | opcion       | 7            | t26         
+  if       | t26          | -            | L37         
+  goto     | -            | -            | L38         
+  label    | -            | -            | L37         
+  param    | "Ingrese el tercer numero:" | -            | -           
+  call     | imprimir     | 1            | -           
+  call     | leer         | 0            | num3        
+  +        | num1         | num2         | t27         
+  +        | t27          | num3         | t28         
+  /        | t28          | 3            | t29         
+  =        | t29          | -            | promedio    
+  param    | "Resultado del promedio:" | -            | -           
+  call     | imprimir     | 1            | -           
+  param    | promedio     | -            | -           
+  call     | imprimir     | 1            | -           
+  label    | -            | -            | L38         
+  label    | -            | -            | L30         
   label    | -            | -            | L24         
   label    | -            | -            | L21         
   label    | -            | -            | L18         
